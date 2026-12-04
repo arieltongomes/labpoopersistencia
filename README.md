@@ -2,6 +2,7 @@
 
 1- Gabriel Rodrigues de Araújo Macedo | 20242118236 | **[gabrielsystems-sec](https://github.com/gabrielsystems-sec)**
 2- Luan Araujo Rocha da Silva | 20242119625 | **[LuanRocha55](https://github.com/LuanRocha55)**
+3- Teodoro Alexandre de Araújo Fernandes | **[TeodoroWorkSpace](https://github.com/TeodoroWorkSpace)**
 
 ---
 
