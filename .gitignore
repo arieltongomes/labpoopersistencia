@@ -1,0 +1,26 @@
+
+# Eclipse
+.metadata/
+**/.settings/
+**/.classpath
+**/.project
+**/.factorypath
+**/.apt_generated/
+**/.sts4-cache/
+**/.springBeans
+
+# Maven
+**/target/
+
+# IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code
+.vscode/
+
+# Sistema operacional
+Thumbs.db
+.DS_Store
