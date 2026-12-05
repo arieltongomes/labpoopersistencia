@@ -23,10 +23,12 @@ import javafx.stage.Stage;
 public class TelaPrincipalView {
 
 	private final LivroRepository livroRepository;
+	private final CadastroLivroView cadastroLivroView;
 	private final TableView<Livro> tabela = new TableView<>();
 
-	public TelaPrincipalView(LivroRepository livroRepository) {
+	public TelaPrincipalView(LivroRepository livroRepository, CadastroLivroView cadastroLivroView) {
 		this.livroRepository = livroRepository;
+		this.cadastroLivroView = cadastroLivroView;
 	}
 
 	public void mostrar(Stage stage) {
@@ -44,11 +46,14 @@ public class TelaPrincipalView {
 		Button atualizar = new Button("Atualizar");
 		atualizar.setOnAction(e -> carregarLivros());
 
+		Button novoLivro = new Button("Novo livro");
+		novoLivro.setOnAction(e -> cadastroLivroView.abrir(stage, this::carregarLivros));
+
 		BorderPane raiz = new BorderPane();
 		raiz.setPadding(new Insets(15));
 		raiz.setTop(titulo);
 		raiz.setCenter(tabela);
-		raiz.setBottom(new HBox(10, atualizar));
+		raiz.setBottom(new HBox(10, novoLivro, atualizar));
 		BorderPane.setMargin(tabela, new Insets(10, 0, 10, 0));
 
 		carregarLivros();
