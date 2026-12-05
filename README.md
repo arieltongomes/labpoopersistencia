@@ -24,7 +24,7 @@ Projeto desenvolvido para a disciplina de Programação Orientada a Objetos e Pe
 
 | Ana Clara Sousa Domingues | 20252116014 | \[ @clara-domingues ](https://github.com/clara-domingues) |
 
-| Victor de Castro Abreu | 20252116001 | \[@VictorCastro-HUB](https://github.com/VictorCastro-HUB) |
+| Victor de Castro Abreu | 20252116001 | \[ @VictorCastro-HUB ](https://github.com/VictorCastro-HUB) |
 
 | Raissa Viana Ferreira | 20252115974 | \[ @raissaviana-ny ](https://github.com/raissaviana-ny) |
 
