@@ -9,7 +9,6 @@ import br.edu.uniateneu.biblioteca.model.Emprestimo;
 import br.edu.uniateneu.biblioteca.model.Livro;
 import br.edu.uniateneu.biblioteca.model.Usuario;
 
-/** Regras das telas. Os dados ficam em memoria e somem ao fechar o programa. */
 public class BibliotecaController {
 
     private final List<Livro> livros = new ArrayList<>();
@@ -17,23 +16,23 @@ public class BibliotecaController {
 
     public BibliotecaController() {
         cadastrarLivro("Dom Casmurro", "Machado de Assis", "978-0000000001", "256", Categoria.ROMANCE);
-        cadastrarLivro("Código Limpo", "Robert C. Martin", "978-0000000002", "425", Categoria.TECNOLOGIA);
+        cadastrarLivro("Codigo Limpo", "Robert C. Martin", "978-0000000002", "425", Categoria.TECNOLOGIA);
     }
 
     public Livro cadastrarLivro(String titulo, String autor, String isbn, String paginas, Categoria categoria) {
         if (titulo.isBlank() || autor.isBlank() || isbn.isBlank() || categoria == null) {
-            throw new IllegalArgumentException("Preencha título, autor, ISBN e categoria.");
+            throw new IllegalArgumentException("Preencha titulo, autor, ISBN e categoria.");
         }
         if (titulo.trim().length() > 150 || autor.trim().length() > 120 || isbn.trim().length() > 20) {
-            throw new IllegalArgumentException("Título, autor ou ISBN longo demais.");
+            throw new IllegalArgumentException("Titulo, autor ou ISBN longo demais.");
         }
         if (livros.stream().anyMatch(l -> l.getIsbn().equalsIgnoreCase(isbn.trim()))) {
-            throw new IllegalArgumentException("Já existe um livro com esse ISBN.");
+            throw new IllegalArgumentException("Ja existe um livro com esse ISBN.");
         }
         Integer numeroPaginas = null;
         if (!paginas.isBlank()) {
             if (!paginas.trim().matches("[1-9][0-9]{0,5}")) {
-                throw new IllegalArgumentException("Páginas deve ser um número maior que zero.");
+                throw new IllegalArgumentException("Paginas deve ser um número maior que zero.");
             }
             numeroPaginas = Integer.valueOf(paginas.trim());
         }
