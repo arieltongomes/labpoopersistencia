@@ -3,6 +3,7 @@ package br.edu.uniateneu.biblioteca.view;
 import org.springframework.stereotype.Component;
 
 import br.edu.uniateneu.biblioteca.model.Livro;
+import br.edu.uniateneu.biblioteca.model.Usuario;
 import br.edu.uniateneu.biblioteca.repository.LivroRepository;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
@@ -14,6 +15,8 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 
 /**
@@ -29,10 +32,11 @@ public class TelaPrincipalView {
 		this.livroRepository = livroRepository;
 	}
 
-	public void mostrar(Stage stage) {
-		Label titulo = new Label("Biblioteca - Livros cadastrados");
+	public void mostrar(Stage stage, Usuario usuario, Runnable aoVoltar) {
+		Label titulo = new Label("Consulta de Acervo");
 		titulo.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
 
+		tabela.getColumns().clear();
 		tabela.getColumns().add(coluna("ID", "id", 60));
 		tabela.getColumns().add(coluna("Titulo", "titulo", 250));
 		tabela.getColumns().add(coluna("Autor", "autor", 180));
@@ -44,17 +48,25 @@ public class TelaPrincipalView {
 		Button atualizar = new Button("Atualizar");
 		atualizar.setOnAction(e -> carregarLivros());
 
+		Button voltar = new Button("Voltar ao menu");
+		voltar.setOnAction(e -> aoVoltar.run());
+
+		Label logado = new Label("Logado como: " + usuario.getNome() + " (" + usuario.getPerfil().getDescricao() + ")");
+		Region espaco = new Region();
+		HBox.setHgrow(espaco, Priority.ALWAYS);
+
 		BorderPane raiz = new BorderPane();
 		raiz.setPadding(new Insets(15));
 		raiz.setTop(titulo);
 		raiz.setCenter(tabela);
-		raiz.setBottom(new HBox(10, atualizar));
+		raiz.setBottom(new HBox(10, atualizar, espaco, logado, voltar));
 		BorderPane.setMargin(tabela, new Insets(10, 0, 10, 0));
 
 		carregarLivros();
 
-		stage.setTitle("Biblioteca - Equipe Java");
+		stage.setTitle("Biblioteca - Consulta de Acervo");
 		stage.setScene(new Scene(raiz, 850, 500));
+		stage.setResizable(true);
 		stage.show();
 	}
 

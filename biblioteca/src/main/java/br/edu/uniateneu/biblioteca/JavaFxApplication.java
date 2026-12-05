@@ -3,7 +3,7 @@ package br.edu.uniateneu.biblioteca;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
 
-import br.edu.uniateneu.biblioteca.view.TelaPrincipalView;
+import br.edu.uniateneu.biblioteca.controller.NavegacaoController;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.stage.Stage;
@@ -22,8 +22,7 @@ public class JavaFxApplication extends Application {
 
 	@Override
 	public void start(Stage stage) {
-		TelaPrincipalView telaPrincipal = springContext.getBean(TelaPrincipalView.class);
-		telaPrincipal.mostrar(stage);
+		springContext.getBean(NavegacaoController.class).irParaLogin(stage);
 	}
 
 	@Override
