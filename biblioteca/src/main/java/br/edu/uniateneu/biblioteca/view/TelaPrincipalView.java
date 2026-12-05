@@ -70,11 +70,8 @@ public class TelaPrincipalView {
 
 		BorderPane raiz = new BorderPane();
 		raiz.setPadding(new Insets(15));
-		raiz.setTop(titulo);
+		raiz.setTop(new HBox(10, titulo, espaco, logado, voltar));
 		raiz.setCenter(tabela);
-		
-		raiz.setBottom(new HBox(10, atualizar, espaco, logado, voltar));
-
 		raiz.setBottom(new HBox(10, novoLivro, consultar, emprestimo, atualizar));
 
 		BorderPane.setMargin(tabela, new Insets(10, 0, 10, 0));
