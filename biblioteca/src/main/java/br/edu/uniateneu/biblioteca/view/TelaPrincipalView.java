@@ -19,17 +19,21 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 
-/**
- * Tela inicial: lista os livros cadastrados no MySQL.
- */
 @Component
 public class TelaPrincipalView {
 
 	private final LivroRepository livroRepository;
+	private final CadastroLivroView cadastroLivroView;
+	private final ConsultaAcervoView consultaAcervoView;
+	private final EmprestimoView emprestimoView;
 	private final TableView<Livro> tabela = new TableView<>();
 
-	public TelaPrincipalView(LivroRepository livroRepository) {
+	public TelaPrincipalView(LivroRepository livroRepository, CadastroLivroView cadastroLivroView,
+			ConsultaAcervoView consultaAcervoView, EmprestimoView emprestimoView) {
 		this.livroRepository = livroRepository;
+		this.cadastroLivroView = cadastroLivroView;
+		this.consultaAcervoView = consultaAcervoView;
+		this.emprestimoView = emprestimoView;
 	}
 
 	public void mostrar(Stage stage, Usuario usuario, Runnable aoVoltar) {
@@ -55,11 +59,24 @@ public class TelaPrincipalView {
 		Region espaco = new Region();
 		HBox.setHgrow(espaco, Priority.ALWAYS);
 
+		Button novoLivro = new Button("Novo livro");
+		novoLivro.setOnAction(e -> cadastroLivroView.abrir(stage, this::carregarLivros));
+
+		Button consultar = new Button("Consultar acervo");
+		consultar.setOnAction(e -> consultaAcervoView.abrir(stage));
+
+		Button emprestimo = new Button("Novo emprestimo");
+		emprestimo.setOnAction(e -> emprestimoView.abrir(stage, this::carregarLivros));
+
 		BorderPane raiz = new BorderPane();
 		raiz.setPadding(new Insets(15));
 		raiz.setTop(titulo);
 		raiz.setCenter(tabela);
+		
 		raiz.setBottom(new HBox(10, atualizar, espaco, logado, voltar));
+
+		raiz.setBottom(new HBox(10, novoLivro, consultar, emprestimo, atualizar));
+
 		BorderPane.setMargin(tabela, new Insets(10, 0, 10, 0));
 
 		carregarLivros();
